@@ -11,6 +11,7 @@ venv/
 
 # Environment
 .env
+.env.example
 
 # App data
 app/uploads/
