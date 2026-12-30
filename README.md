@@ -1,215 +1,127 @@
-<div align="center">
+# DocChat
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=32&duration=3000&pause=1000&color=00D1FF&center=true&vCenter=true&width=600&lines=%F0%9F%93%84+DocChat;Chat+With+Your+Documents;RAG-Powered+Q%26A" alt="Typing SVG" />
+**Ask questions about your documents and inspect the passages behind each answer.** DocChat is a Flask application that indexes uploaded files locally, retrieves relevant text with semantic search, and uses Google Gemini to generate answers with source references.
 
-### Retrieval-Augmented Q&A for Your Documents
+## Why this project
 
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![Flask](https://img.shields.io/badge/Flask-3.0-000000?style=flat-square&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
-[![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector%20Store-FF6B6B?style=flat-square)]()
-[![Gemini](https://img.shields.io/badge/Gemini-2.5%20Flash-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)]()
-[![Status](https://img.shields.io/badge/Status-Active-00ff88?style=flat-square)]()
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)]()
+DocChat demonstrates a complete retrieval-augmented generation (RAG) workflow: document ingestion, metadata-preserving chunking, local embeddings, persistent vector search, and grounded answer generation. The interface supports follow-up questions and shows source excerpts with page or section information so users can review the retrieved context.
 
-<br/>
+## Features
 
-> *A Python-based RAG application that lets you upload documents and have grounded, multi-turn conversations with them — with every answer traced back to the exact source chunk it came from.*
+- Upload PDF, DOCX, PPTX, XLSX, TXT, and Markdown files (up to 50 MB per file).
+- Extract text while retaining page, slide, or worksheet metadata where available.
+- Split content into overlapping chunks and create embeddings locally with Sentence Transformers.
+- Store and search embeddings in a persistent ChromaDB collection using cosine distance.
+- Ask questions through a Gemini model; view retrieved source excerpts and relevance scores.
+- Manage indexed documents, clear the conversation, and use the responsive light/dark interface.
 
-</div>
+## Architecture
 
----
-
-## 🔍 What is DocChat?
-
-DocChat turns any document into something you can **talk to**. Upload a file, ask a question in plain English, and get an answer generated only from what's actually in the document — not the model's memory.
-
-- 📄 Upload a document → **Parsed, chunked, and embedded locally**
-- ❓ Ask a question → **Top-matching chunks retrieved via vector search**
-- 🤖 Answer generated → **Grounded strictly in retrieved context, with citations**
-- 🚫 Answer not in the document? → **DocChat says so instead of guessing**
-- 💬 Follow-up question? → **Chat history carries the conversation forward**
-
-This is the same core pattern (retrieve → augment → generate) behind production RAG systems like enterprise document search and internal knowledge-base assistants.
-
----
-
-## ⚙️ How It Works
-
-```
-Document Upload
-        │
-        ▼
-┌───────────────────┐
-│   Parse & Chunk    │──► Sentence-boundary-aware splitting
-└───────────────────┘
-        │
-        ▼
-┌───────────────────┐
-│  Embed & Store      │──► Local embeddings → ChromaDB (cosine index)
-└───────────────────┘
-
-User Question
-        │
-        ▼
-┌───────────────────┐
-│  Retrieve Top-K     │──► Semantic search over stored chunks
-└───────────────────┘
-        │
-        ▼
-┌───────────────────┐
-│  Build Prompt        │──► Context + chat history + question
-└───────────────────┘
-        │
-        ▼
-   Gemini 2.5 Flash ✅ → Grounded Answer + Cited Sources
+```text
+Upload → Parse → Chunk with metadata → Local embeddings → ChromaDB
+                                                        ↓
+Question → Embed → Retrieve top-k chunks → Gemini → Answer + source excerpts
 ```
 
-Every answer is generated strictly from retrieved chunks — no source, no answer, just an honest "not found in the documents."
+The application sends the question and retrieved context to the configured Gemini API. Document parsing, embedding, and vector storage run in the app. Answers can still be incomplete or incorrect, so use the displayed source excerpts to verify them.
 
----
+## Run locally
 
-## 📁 Supported Formats
+### Requirements
 
-| Format | Extension | Parser |
-|---|---|:---:|
-| PDF | `.pdf` | PyMuPDF |
-| Word Document | `.docx` | python-docx |
-| PowerPoint | `.pptx` | python-pptx |
-| Excel Spreadsheet | `.xlsx` | openpyxl |
-| Plain Text | `.txt` | built-in |
-| Markdown | `.md` | built-in |
+- Python 3.10 or newer
+- A Gemini API key for answer generation ([Google AI Studio](https://aistudio.google.com/apikey))
 
----
-
-## 💬 Chat Interface
-
-> Local App → **[localhost:5000](http://127.0.0.1:5000)**
-
-The interface shows in real time:
-
-- 📂 **Document sidebar** — uploaded files with drag-and-drop upload and per-file delete
-- 💭 **Chat thread** — user/assistant message bubbles with markdown rendering
-- 📎 **Source cards** — collapsible citations showing source file, page, and similarity score
-- 🌙 **Dark/light toggle** — theme preference persisted locally
-- 🔁 **Multi-turn memory** — follow-up questions resolved using chat history
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Python 3.10+
-- Gemini API key ([get one free](https://aistudio.google.com/apikey))
-
-### Installation
+### Setup
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/SHAROZ221/DocChat.git
 cd DocChat
+python -m venv .venv
+```
 
-# 2. Create and activate a virtual environment
-python -m venv venv
-source venv/bin/activate      # Windows: venv\Scripts\activate
+Activate the environment:
 
-# 3. Install dependencies
-pip install -r requirements.txt
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
-# 4. Configure your API key
-cp .env.example .env
-# → edit .env and add your GEMINI_API_KEY
+# macOS / Linux
+source .venv/bin/activate
+```
 
-# 5. Run the app
+Install dependencies and configure the key:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Copy `.env.example` to `.env`, then set `GEMINI_API_KEY` in `.env`. On PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Start the server:
+
+```bash
 python run.py
-
-# 6. Open the app
-# → http://127.0.0.1:5000
 ```
 
----
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The first document upload may take longer because Sentence Transformers downloads its embedding model if it is not cached locally.
 
-## 📁 Project Structure
+## Configuration
 
-```
-DocChat/
-├── app/
-│   ├── __init__.py        → Flask app factory & service singletons
-│   ├── config.py           → Environment and app configuration
-│   ├── routes/
-│   │   ├── main.py         → Main UI route
-│   │   ├── upload.py       → File upload & document management
-│   │   └── chat.py         → Q&A retrieval and conversation routes
-│   ├── services/
-│   │   ├── parser.py       → Multi-format document text extraction
-│   │   ├── chunker.py      → Sentence-aware chunking with overlap
-│   │   ├── embedder.py     → Local sentence-transformers embedder
-│   │   ├── vectorstore.py  → ChromaDB client & cosine search
-│   │   ├── retriever.py    → Top-k chunk retrieval orchestrator
-│   │   ├── llm.py           → Gemini client with RAG prompting
-│   │   └── chat_session.py → Multi-turn session state manager
-│   ├── static/              → CSS & JS (AJAX, drag-and-drop, theming)
-│   ├── templates/           → Jinja2 chat interface
-│   └── uploads/             → Uploaded files (gitignored)
-├── tests/                   → Unit tests (parser, chunker, sessions)
-├── .env.example              → Environment variable template
-├── requirements.txt          → Python dependencies
-├── run.py                    → Application entry point
-└── README.md
-```
+| Variable | Default | Description |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | empty | API key used for Gemini answer generation |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Primary Gemini model name |
+| `GEMINI_FALLBACK_MODELS` | `gemini-3.7-flash,gemini-3.6-flash,gemini-2.5-flash` | Comma-separated fallback models |
+| `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Sentence Transformers model used for local embeddings |
+| `CHROMA_PERSIST_DIR` | `chroma_db` | Persistent vector database directory |
+| `UPLOAD_FOLDER` | `app/uploads` | Uploaded file storage directory |
+| `CHUNK_SIZE` | `500` | Target chunk size in characters |
+| `CHUNK_OVERLAP` | `50` | Chunk overlap in characters |
+| `TOP_K` | `5` | Number of chunks retrieved per question |
 
----
+`GEMINI_API_KEYS` is also supported as a comma-separated list of keys. Keep credentials in `.env`; do not commit that file.
 
-## 🧰 Built With
+## API overview
 
-| Technology | Purpose |
-|---|---|
-| **Python 3.10+** | Core language |
-| **Flask 3** | Web server and routing |
-| **sentence-transformers** | Local, free text embeddings |
-| **ChromaDB** | Persistent vector store, cosine similarity |
-| **Gemini 2.5 Flash** | Grounded answer generation |
-| **PyMuPDF / python-docx / python-pptx / openpyxl** | Multi-format document parsing |
-| **Tailwind CSS** | Frontend styling |
+| Method | Route | Purpose |
+| --- | --- | --- |
+| `GET` | `/` | Web interface |
+| `POST` | `/api/upload` | Upload and index a document |
+| `GET` | `/api/documents` | List indexed documents |
+| `DELETE` | `/api/documents/<source>` | Remove a document from the index |
+| `POST` | `/api/chat/stream` | Ask a question and stream the response |
+| `POST` | `/api/chat/clear` | Clear the current conversation |
 
----
+## Project layout
 
-## 🧪 Try It Locally
-
-Upload any document and try questions like:
-
-```
-"Summarize the key points of this document"
-"What does section 3 say about pricing?"
-"Does this mention anything about deadlines?"
+```text
+app/
+  routes/       Flask endpoints for the UI, uploads, and chat
+  services/     Parsing, chunking, embeddings, retrieval, storage, and Gemini client
+  static/       CSS and browser-side JavaScript
+  templates/    Jinja templates
+tests/          Unit and route tests
+sample_docs/    Example document for trying the app
+run.py          Local application entry point
 ```
 
-Then ask something that isn't in the document at all — DocChat should tell you it can't find the answer instead of making one up.
+## Try it
 
----
+Upload `sample_docs/titan_overview.md`, then ask a question such as “What is the payload capacity?” Check the source excerpt and metadata beneath the answer. Follow up with a question that depends on the previous turn, then ask about a detail that is absent from the document to see how the app handles missing context.
 
-## 🎯 Learning Outcomes
+## Skills shown
 
-Building this project covers core GenAI/LLM engineering skills:
+Python, Flask, document processing, sentence-transformer embeddings, ChromaDB, retrieval-augmented generation, Gemini API integration, streaming responses, and automated tests.
 
-- ✅ Document parsing across multiple file formats
-- ✅ Chunking strategy and why overlap matters for retrieval quality
-- ✅ Embedding generation and vector similarity search
-- ✅ Retrieval-augmented prompt construction
-- ✅ Hallucination control via strict context-grounding
-- ✅ Multi-turn conversational state management
-- ✅ End-to-end RAG pipeline, from raw file to cited answer
+## Author
 
----
+**Sharoz** · BCA student · GenAI / LLM application engineering
 
-<div align="center">
+[GitHub](https://github.com/SHAROZ221) · [LinkedIn](https://www.linkedin.com/in/sharoz-mohd-86057a408/)
 
-Made with 🤖 by **[Sharoz](https://github.com/SHAROZ221)**
-
-BCA Final Year · GenAI/LLM Application Engineering · India
-
-[![GitHub](https://img.shields.io/badge/GitHub-SHAROZ221-181717?style=flat-square&logo=github)](https://github.com/SHAROZ221)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Sharoz_Mohd-0077B5?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/sharoz-mohd-86057a408/)
-
-*"Retrieve • Ground • Answer"*
-
-</div>
+Licensed under the MIT License. See [LICENSE](LICENSE).

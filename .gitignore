@@ -26,4 +26,3 @@ doc/
 .agent/
 *.swp
 *.swo
-.env.example
