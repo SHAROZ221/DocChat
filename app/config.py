@@ -1,4 +1,5 @@
 import os
+import secrets
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -13,7 +14,7 @@ os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 class Config:
     """Application configuration."""
 
-    SECRET_KEY = os.getenv("FLASK_SECRET_KEY", "docchat-dev-secret-key-change-in-production")
+    SECRET_KEY = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
     # Support multiple comma-separated keys for pool rotation (e.g. GEMINI_API_KEYS=key1,key2)
     _raw_keys = os.getenv("GEMINI_API_KEYS", "")

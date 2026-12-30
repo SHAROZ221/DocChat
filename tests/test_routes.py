@@ -151,6 +151,27 @@ def test_upload_empty_reupload_preserves_existing_file(app_client):
     app_client.delete("/api/documents/keep_me.txt")
 
 
+def test_reupload_replaces_stale_chunks(app_client):
+    resp1 = app_client.post(
+        "/api/upload",
+        data={"file": (io.BytesIO(b"Old obsolete fact alpha."), "versioned.txt")},
+        content_type="multipart/form-data",
+    )
+    assert resp1.status_code == 200
+
+    resp2 = app_client.post(
+        "/api/upload",
+        data={"file": (io.BytesIO(b"New updated fact beta."), "versioned.txt")},
+        content_type="multipart/form-data",
+    )
+    assert resp2.status_code == 200
+    details = [d for d in resp2.get_json()["documents_detailed"] if d["name"] == "versioned.txt"]
+    assert len(details) == 1
+    assert details[0]["chunks"] == 1
+
+    app_client.delete("/api/documents/versioned.txt")
+
+
 def test_chat_whitespace_only_question(app_client):
     response = app_client.post("/api/chat", json={"question": "   \n  "})
     assert response.status_code == 400
@@ -278,6 +299,8 @@ def test_chat_with_missing_api_key(monkeypatch):
             data = resp.get_json()
             assert data["success"] is True
             assert "Gemini API Key missing" in data["answer"]
+            history = client.get("/api/chat/history").get_json()["history"]
+            assert history == []
     finally:
         shutil.rmtree(chroma_dir, ignore_errors=True)
         shutil.rmtree(upload_dir, ignore_errors=True)

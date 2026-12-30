@@ -73,9 +73,10 @@ def chat_stream():
                 accumulated_tokens.append(token)
                 yield f"data: {json.dumps({'type': 'token', 'token': token})}\n\n"
 
-            # 3. Store full turn in conversation memory
+            # 3. Store full turn in conversation memory (skip LLM error strings)
             full_answer = "".join(accumulated_tokens)
-            chat_session.add_turn(question, full_answer, chunks)
+            if not full_answer.startswith("Error communicating with Gemini API:"):
+                chat_session.add_turn(question, full_answer, chunks)
 
             # 4. Notify frontend of stream completion
             yield f"data: {json.dumps({'type': 'done'})}\n\n"
@@ -121,8 +122,9 @@ def chat():
             chat_history=chat_session.get_history(),
         )
 
-        # 3. Store in conversation memory
-        chat_session.add_turn(question, answer, chunks)
+        # 3. Store in conversation memory (skip LLM error strings)
+        if not answer.startswith("Error communicating with Gemini API:"):
+            chat_session.add_turn(question, answer, chunks)
 
         # Format sources for frontend display
         formatted_sources = []

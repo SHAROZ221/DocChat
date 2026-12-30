@@ -68,7 +68,8 @@ def upload_file():
         texts = [c["text"] for c in chunks]
         embeddings = current_app.embedder.embed_documents(texts)
 
-        # 4. Store in ChromaDB
+        # 4. Replace any previous chunks for this filename and store in ChromaDB
+        current_app.vectorstore.delete_by_source(filename)
         added_count = current_app.vectorstore.add_documents(chunks, embeddings)
 
         # Move validated file into final location atomically

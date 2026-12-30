@@ -244,6 +244,7 @@ Please answer the user's question following the system instructions and citing t
 
         last_error = None
         max_retries_per_model = 2 if len(candidate_models) > 1 else 3
+        has_yielded = False
 
         for model in candidate_models:
             for attempt in range(max_retries_per_model):
@@ -258,7 +259,6 @@ Please answer the user's question following the system instructions and citing t
                         ),
                     )
 
-                    has_yielded = False
                     for chunk in stream:
                         if chunk and hasattr(chunk, "text") and chunk.text:
                             has_yielded = True
@@ -273,6 +273,11 @@ Please answer the user's question following the system instructions and citing t
                 except Exception as e:
                     err_str = str(e)
                     last_error = err_str
+
+                    # Never retry after partial output or two answers get stitched together
+                    if has_yielded:
+                        yield f"\n\n[Stream interrupted: {err_str}]"
+                        return
 
                     is_not_found = "404" in err_str or "NOT_FOUND" in err_str
                     if is_not_found:

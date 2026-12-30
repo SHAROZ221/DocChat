@@ -81,3 +81,26 @@ def test_rotate_key_cycles_through_pool():
     assert client.rotate_key() == "key-2"
     assert client.rotate_key() == "key-3"
     assert client.rotate_key() == "key-1"
+
+
+def test_stream_does_not_retry_after_partial_output(monkeypatch):
+    client = GeminiClient(
+        api_key="dummy-key",
+        model_name="primary-model",
+        fallback_models=["backup-model"],
+    )
+    called_models = []
+
+    class FakeModels:
+        def generate_content_stream(self, model, contents, config):
+            called_models.append(model)
+            yield SimpleNamespace(text="First half ")
+            raise RuntimeError("503 UNAVAILABLE")
+
+    fake_client = SimpleNamespace(models=FakeModels())
+    monkeypatch.setattr(client, "get_client", lambda api_key=None: fake_client)
+
+    output = "".join(client.generate_answer_stream("Q?", SAMPLE_CHUNKS))
+    assert called_models == ["primary-model"]
+    assert output.startswith("First half ")
+    assert "Stream interrupted" in output
