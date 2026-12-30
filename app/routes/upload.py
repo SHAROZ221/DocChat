@@ -1,6 +1,7 @@
 """Document upload and management routes."""
 
 import os
+import tempfile
 from flask import Blueprint, request, jsonify, current_app
 from werkzeug.utils import secure_filename
 from app.services.parser import parse_document
@@ -38,15 +39,21 @@ def upload_file():
     upload_folder = current_app.config["UPLOAD_FOLDER"]
     os.makedirs(upload_folder, exist_ok=True)
     filepath = os.path.join(upload_folder, filename)
+    ext = os.path.splitext(filename)[1].lower()
+    tmp_path = None
 
     try:
-        # Save file locally
-        file.save(filepath)
+        # Write to a temp file first so a failed re-upload never wipes an existing file
+        with tempfile.NamedTemporaryFile(dir=upload_folder, suffix=ext, delete=False) as tmp:
+            tmp_path = tmp.name
+        file.save(tmp_path)
 
         # 1. Parse document
-        pages = parse_document(filepath)
+        pages = parse_document(tmp_path)
         if not pages:
             return jsonify({"success": False, "error": "Could not extract any readable content from the document."}), 400
+        for p in pages:
+            p["source"] = filename
 
         # 2. Chunk text
         chunks = chunk_documents(
@@ -64,6 +71,10 @@ def upload_file():
         # 4. Store in ChromaDB
         added_count = current_app.vectorstore.add_documents(chunks, embeddings)
 
+        # Move validated file into final location atomically
+        os.replace(tmp_path, filepath)
+        tmp_path = None
+
         return jsonify({
             "success": True,
             "filename": filename,
@@ -74,15 +85,17 @@ def upload_file():
         })
 
     except ValueError as e:
-        if os.path.exists(filepath):
-            try:
-                os.remove(filepath)
-            except OSError:
-                pass
         return jsonify({"success": False, "error": str(e)}), 400
 
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
+
+    finally:
+        if tmp_path and os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
 
 
 @upload_bp.route("/documents", methods=["GET"])

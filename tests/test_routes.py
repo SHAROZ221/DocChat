@@ -125,6 +125,32 @@ def test_upload_empty_document(app_client, content):
     assert "empty" in result["error"].lower()
 
 
+def test_upload_empty_reupload_preserves_existing_file(app_client):
+    import os
+
+    original = b"Original valid document content that must not be wiped."
+    resp1 = app_client.post(
+        "/api/upload",
+        data={"file": (io.BytesIO(original), "keep_me.txt")},
+        content_type="multipart/form-data",
+    )
+    assert resp1.status_code == 200
+    saved_path = os.path.join(app_client.application.config["UPLOAD_FOLDER"], "keep_me.txt")
+    assert os.path.exists(saved_path)
+
+    resp2 = app_client.post(
+        "/api/upload",
+        data={"file": (io.BytesIO(b""), "keep_me.txt")},
+        content_type="multipart/form-data",
+    )
+    assert resp2.status_code == 400
+    assert os.path.exists(saved_path)
+    with open(saved_path, "rb") as f:
+        assert f.read() == original
+
+    app_client.delete("/api/documents/keep_me.txt")
+
+
 def test_chat_whitespace_only_question(app_client):
     response = app_client.post("/api/chat", json={"question": "   \n  "})
     assert response.status_code == 400

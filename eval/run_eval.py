@@ -129,6 +129,8 @@ def evaluate_config(
                 model_name=Config.GEMINI_MODEL,
                 fallback_models=Config.GEMINI_FALLBACK_MODELS,
             )
+            if not llm_client.api_keys:
+                raise SystemExit("GEMINI_API_KEY is required for --with-llm")
 
         answerable_rows = [r for r in dataset if r.get("answerable", True)]
         unanswerable_rows = [r for r in dataset if not r.get("answerable", True)]
@@ -188,6 +190,8 @@ def evaluate_config(
 
                 if llm_client is not None:
                     answer = llm_client.generate_answer(row["question"], retrieved)
+                    if answer.startswith("Error communicating with Gemini API:"):
+                        raise RuntimeError(f"LLM evaluation failed on {row['id']}: {answer}")
                     cited = expected_src.lower() in answer.lower()
                     citation_hits += int(cited)
                     detail["cited_expected_source"] = cited
@@ -196,6 +200,8 @@ def evaluate_config(
                 unanswerable_top1_scores.append(top1_score)
                 if llm_client is not None:
                     answer = llm_client.generate_answer(row["question"], retrieved)
+                    if answer.startswith("Error communicating with Gemini API:"):
+                        raise RuntimeError(f"LLM evaluation failed on {row['id']}: {answer}")
                     refused = any(m in answer.lower() for m in REFUSAL_MARKERS)
                     refusal_hits += int(refused)
                     detail["refused"] = refused
