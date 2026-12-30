@@ -1,0 +1,3696 @@
+{
+  "summaries": [
+    {
+      "config": {
+        "chunk_size": 250,
+        "chunk_overlap": 30,
+        "top_k": 3
+      },
+      "label": "chunk=250 / overlap=30 / k=3",
+      "num_chunks": 33,
+      "avg_chunk_chars": 171.6,
+      "doc_hit_at_k": 1.0,
+      "fact_recall_at_k": 0.929,
+      "single_chunk_hit_at_k": 0.643,
+      "mrr_at_k": 0.429,
+      "avg_ans_top1_score": 0.582,
+      "avg_unans_top1_score": 0.478,
+      "score_margin": 0.104
+    },
+    {
+      "config": {
+        "chunk_size": 250,
+        "chunk_overlap": 30,
+        "top_k": 5
+      },
+      "label": "chunk=250 / overlap=30 / k=5",
+      "num_chunks": 33,
+      "avg_chunk_chars": 171.6,
+      "doc_hit_at_k": 1.0,
+      "fact_recall_at_k": 0.952,
+      "single_chunk_hit_at_k": 0.643,
+      "mrr_at_k": 0.429,
+      "avg_ans_top1_score": 0.582,
+      "avg_unans_top1_score": 0.478,
+      "score_margin": 0.104
+    },
+    {
+      "config": {
+        "chunk_size": 500,
+        "chunk_overlap": 50,
+        "top_k": 3
+      },
+      "label": "chunk=500 / overlap=50 / k=3",
+      "num_chunks": 17,
+      "avg_chunk_chars": 322.6,
+      "doc_hit_at_k": 1.0,
+      "fact_recall_at_k": 1.0,
+      "single_chunk_hit_at_k": 1.0,
+      "mrr_at_k": 0.881,
+      "avg_ans_top1_score": 0.607,
+      "avg_unans_top1_score": 0.466,
+      "score_margin": 0.141
+    },
+    {
+      "config": {
+        "chunk_size": 500,
+        "chunk_overlap": 50,
+        "top_k": 5
+      },
+      "label": "chunk=500 / overlap=50 / k=5",
+      "num_chunks": 17,
+      "avg_chunk_chars": 322.6,
+      "doc_hit_at_k": 1.0,
+      "fact_recall_at_k": 1.0,
+      "single_chunk_hit_at_k": 1.0,
+      "mrr_at_k": 0.881,
+      "avg_ans_top1_score": 0.607,
+      "avg_unans_top1_score": 0.466,
+      "score_margin": 0.141
+    },
+    {
+      "config": {
+        "chunk_size": 1000,
+        "chunk_overlap": 100,
+        "top_k": 3
+      },
+      "label": "chunk=1000 / overlap=100 / k=3",
+      "num_chunks": 10,
+      "avg_chunk_chars": 549.7,
+      "doc_hit_at_k": 1.0,
+      "fact_recall_at_k": 1.0,
+      "single_chunk_hit_at_k": 1.0,
+      "mrr_at_k": 0.952,
+      "avg_ans_top1_score": 0.578,
+      "avg_unans_top1_score": 0.478,
+      "score_margin": 0.1
+    },
+    {
+      "config": {
+        "chunk_size": 1000,
+        "chunk_overlap": 100,
+        "top_k": 5
+      },
+      "label": "chunk=1000 / overlap=100 / k=5",
+      "num_chunks": 10,
+      "avg_chunk_chars": 549.7,
+      "doc_hit_at_k": 1.0,
+      "fact_recall_at_k": 1.0,
+      "single_chunk_hit_at_k": 1.0,
+      "mrr_at_k": 0.952,
+      "avg_ans_top1_score": 0.578,
+      "avg_unans_top1_score": 0.478,
+      "score_margin": 0.1
+    }
+  ],
+  "details": {
+    "chunk=250 / overlap=30 / k=3": [
+      {
+        "id": "q01",
+        "question": "What is the payload capacity of Project Titan?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.487,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.487
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.379
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.375
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q02",
+        "question": "How long can Project Titan operate autonomously without human intervention?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.558,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.558
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.467
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.321
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q03",
+        "question": "What triggers the emergency ballast release on Project Titan and how fast does it surface?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.548,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.548
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.385
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.371
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "What frequency and bandwidth do underwater nodes use to communicate?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.847,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.847
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.567
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.468
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q05",
+        "question": "Where and when is Project Titan scheduled to deploy?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.555,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.555
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.353
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.293
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q06",
+        "question": "What is the home office stipend amount and submission deadline for new hires?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.442,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.442
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.318
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.295
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 0.333
+      },
+      {
+        "id": "q07",
+        "question": "How quickly must a lost or stolen laptop be reported to IT Security?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.563,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.563
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.493
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.302
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q08",
+        "question": "What are the core collaboration hours under the remote work policy?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.665,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.665
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.644
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.389
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q09",
+        "question": "When do employees need manager approval for the annual learning budget?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.487,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.487
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.483
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.262
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q10",
+        "question": "What is the daily meal reimbursement cap during business travel?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.497,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.497
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.431
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.367
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q11",
+        "question": "What is the Atlas API rate limit for standard vs enterprise merchant accounts?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.675,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.675
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.537
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.485
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 0.667
+      },
+      {
+        "id": "q12",
+        "question": "How long are Idempotency-Key values stored in the Atlas API?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.592,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.592
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.546
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.478
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q13",
+        "question": "How are Atlas webhooks signed and how many times are failed deliveries retried?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.672,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.672
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.662
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.506
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q14",
+        "question": "What are the domestic processing fees and settlement schedule for Atlas card payments?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.56,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.56
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.52
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.458
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q15",
+        "question": "What is the total budget allocated to Project Titan in USD?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.49,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.49
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.443
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.316
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "question": "How many days of paid parental leave does Northstar offer?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.6,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.6
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.304
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.297
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "question": "Does the Atlas API support GraphQL subscriptions?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.593,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.593
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.509
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.417
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "question": "What is the recommended tire pressure for a road bike?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.229,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.229
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.197
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.147
+          }
+        ]
+      }
+    ],
+    "chunk=250 / overlap=30 / k=5": [
+      {
+        "id": "q01",
+        "question": "What is the payload capacity of Project Titan?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.487,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.487
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.379
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.375
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.297
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.296
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q02",
+        "question": "How long can Project Titan operate autonomously without human intervention?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.558,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.558
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.467
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.321
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.275
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.271
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q03",
+        "question": "What triggers the emergency ballast release on Project Titan and how fast does it surface?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.548,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.548
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.385
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.371
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.258
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.254
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "What frequency and bandwidth do underwater nodes use to communicate?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.847,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.847
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.567
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.468
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.432
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.364
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q05",
+        "question": "Where and when is Project Titan scheduled to deploy?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.555,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.555
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.353
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.293
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.26
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.257
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q06",
+        "question": "What is the home office stipend amount and submission deadline for new hires?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.442,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.442
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.318
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.295
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.286
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.28
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 0.333
+      },
+      {
+        "id": "q07",
+        "question": "How quickly must a lost or stolen laptop be reported to IT Security?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.563,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.563
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.493
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.302
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.293
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.258
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q08",
+        "question": "What are the core collaboration hours under the remote work policy?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.665,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.665
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.644
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.389
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.359
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.327
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q09",
+        "question": "When do employees need manager approval for the annual learning budget?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.487,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.487
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.483
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.262
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.246
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.226
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q10",
+        "question": "What is the daily meal reimbursement cap during business travel?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.497,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.497
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.431
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.367
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.354
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.339
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q11",
+        "question": "What is the Atlas API rate limit for standard vs enterprise merchant accounts?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.675,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.675
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.537
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.485
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.366
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.361
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q12",
+        "question": "How long are Idempotency-Key values stored in the Atlas API?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.592,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.592
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.546
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.478
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.424
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.393
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q13",
+        "question": "How are Atlas webhooks signed and how many times are failed deliveries retried?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.672,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.672
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.662
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.506
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.469
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.349
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q14",
+        "question": "What are the domestic processing fees and settlement schedule for Atlas card payments?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.56,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.56
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.52
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.458
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.367
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.354
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": false,
+        "reciprocal_rank": 0.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q15",
+        "question": "What is the total budget allocated to Project Titan in USD?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.49,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.49
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.443
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.316
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.279
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.241
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "question": "How many days of paid parental leave does Northstar offer?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.6,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.6
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.304
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.297
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.295
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.243
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "question": "Does the Atlas API support GraphQL subscriptions?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.593,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.593
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.509
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.417
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.308
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.261
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "question": "What is the recommended tire pressure for a road bike?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.229,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.229
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.197
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.147
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.123
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.119
+          }
+        ]
+      }
+    ],
+    "chunk=500 / overlap=50 / k=3": [
+      {
+        "id": "q01",
+        "question": "What is the payload capacity of Project Titan?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.519,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.519
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.405
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.341
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q02",
+        "question": "How long can Project Titan operate autonomously without human intervention?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.706,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.706
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.321
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.317
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q03",
+        "question": "What triggers the emergency ballast release on Project Titan and how fast does it surface?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.456,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.456
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.422
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.304
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "What frequency and bandwidth do underwater nodes use to communicate?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.727,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.727
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.526
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.273
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q05",
+        "question": "Where and when is Project Titan scheduled to deploy?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.585,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.585
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.281
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.275
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.333,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q06",
+        "question": "What is the home office stipend amount and submission deadline for new hires?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.572,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.572
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.341
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.272
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q07",
+        "question": "How quickly must a lost or stolen laptop be reported to IT Security?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.531,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.531
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.271
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.204
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q08",
+        "question": "What are the core collaboration hours under the remote work policy?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.716,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.716
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.32
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.313
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q09",
+        "question": "When do employees need manager approval for the annual learning budget?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.475,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.475
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.286
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.228
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q10",
+        "question": "What is the daily meal reimbursement cap during business travel?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.554,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.554
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.42
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.378
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q11",
+        "question": "What is the Atlas API rate limit for standard vs enterprise merchant accounts?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.712,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.712
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.584
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.349
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q12",
+        "question": "How long are Idempotency-Key values stored in the Atlas API?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.537,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.537
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.533
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.377
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q13",
+        "question": "How are Atlas webhooks signed and how many times are failed deliveries retried?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.702,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.702
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.539
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.345
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q14",
+        "question": "What are the domestic processing fees and settlement schedule for Atlas card payments?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.703,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.703
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.504
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.484
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q15",
+        "question": "What is the total budget allocated to Project Titan in USD?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.49,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.49
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.384
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.351
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "question": "How many days of paid parental leave does Northstar offer?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.58,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.58
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.361
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.282
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "question": "Does the Atlas API support GraphQL subscriptions?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.594,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.594
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.347
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.271
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "question": "What is the recommended tire pressure for a road bike?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.2,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.2
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.159
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.151
+          }
+        ]
+      }
+    ],
+    "chunk=500 / overlap=50 / k=5": [
+      {
+        "id": "q01",
+        "question": "What is the payload capacity of Project Titan?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.519,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.519
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.405
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.341
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.307
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.266
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q02",
+        "question": "How long can Project Titan operate autonomously without human intervention?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.706,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.706
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.321
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.317
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.273
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.247
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q03",
+        "question": "What triggers the emergency ballast release on Project Titan and how fast does it surface?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.456,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.456
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.422
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.304
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.264
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.242
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "What frequency and bandwidth do underwater nodes use to communicate?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.727,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.727
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.526
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.273
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.247
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.219
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q05",
+        "question": "Where and when is Project Titan scheduled to deploy?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.585,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.585
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.281
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.275
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.237
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.219
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.333,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q06",
+        "question": "What is the home office stipend amount and submission deadline for new hires?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.572,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.572
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.341
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.272
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.258
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.255
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q07",
+        "question": "How quickly must a lost or stolen laptop be reported to IT Security?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.531,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.531
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.271
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.204
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.196
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.174
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q08",
+        "question": "What are the core collaboration hours under the remote work policy?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.716,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.716
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.32
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.313
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.294
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.275
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q09",
+        "question": "When do employees need manager approval for the annual learning budget?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.475,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.475
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.286
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.228
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.179
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.148
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q10",
+        "question": "What is the daily meal reimbursement cap during business travel?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.554,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.554
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.42
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.378
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.34
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.309
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q11",
+        "question": "What is the Atlas API rate limit for standard vs enterprise merchant accounts?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.712,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.712
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.584
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.349
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.346
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.339
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q12",
+        "question": "How long are Idempotency-Key values stored in the Atlas API?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.537,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.537
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.533
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.377
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.339
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.173
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.5,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q13",
+        "question": "How are Atlas webhooks signed and how many times are failed deliveries retried?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.702,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.702
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.539
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.345
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.321
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.269
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q14",
+        "question": "What are the domestic processing fees and settlement schedule for Atlas card payments?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.703,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.703
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.504
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.484
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.367
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.353
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q15",
+        "question": "What is the total budget allocated to Project Titan in USD?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.49,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.49
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.384
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.351
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.225
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.214
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "question": "How many days of paid parental leave does Northstar offer?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.58,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.58
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.361
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.282
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.272
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.216
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "question": "Does the Atlas API support GraphQL subscriptions?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.594,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.594
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.347
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.271
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.143
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.126
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "question": "What is the recommended tire pressure for a road bike?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.2,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.2
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.159
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.151
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.107
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.087
+          }
+        ]
+      }
+    ],
+    "chunk=1000 / overlap=100 / k=3": [
+      {
+        "id": "q01",
+        "question": "What is the payload capacity of Project Titan?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.63,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.63
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.336
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.228
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q02",
+        "question": "How long can Project Titan operate autonomously without human intervention?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.623,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.623
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.277
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.268
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q03",
+        "question": "What triggers the emergency ballast release on Project Titan and how fast does it surface?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.471,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.471
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.44
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.414
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.333,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "What frequency and bandwidth do underwater nodes use to communicate?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.611,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.611
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.414
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.244
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q05",
+        "question": "Where and when is Project Titan scheduled to deploy?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.556,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.556
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.307
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.185
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q06",
+        "question": "What is the home office stipend amount and submission deadline for new hires?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.479,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.479
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.358
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.249
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q07",
+        "question": "How quickly must a lost or stolen laptop be reported to IT Security?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.368,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.368
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.247
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.212
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q08",
+        "question": "What are the core collaboration hours under the remote work policy?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.586,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.586
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.338
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.322
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q09",
+        "question": "When do employees need manager approval for the annual learning budget?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.548,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.548
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.489
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.301
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q10",
+        "question": "What is the daily meal reimbursement cap during business travel?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.523,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.523
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.35
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.313
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q11",
+        "question": "What is the Atlas API rate limit for standard vs enterprise merchant accounts?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.739,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.739
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.536
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.29
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q12",
+        "question": "How long are Idempotency-Key values stored in the Atlas API?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.639,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.639
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.367
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.173
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q13",
+        "question": "How are Atlas webhooks signed and how many times are failed deliveries retried?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.639,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.639
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.555
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.229
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q14",
+        "question": "What are the domestic processing fees and settlement schedule for Atlas card payments?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.679,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.679
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.552
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.416
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q15",
+        "question": "What is the total budget allocated to Project Titan in USD?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.523,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.523
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.361
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.229
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "question": "How many days of paid parental leave does Northstar offer?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.67,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.67
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.329
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.264
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "question": "Does the Atlas API support GraphQL subscriptions?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.549,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.549
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.364
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.087
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "question": "What is the recommended tire pressure for a road bike?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.17,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.17
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.165
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.158
+          }
+        ]
+      }
+    ],
+    "chunk=1000 / overlap=100 / k=5": [
+      {
+        "id": "q01",
+        "question": "What is the payload capacity of Project Titan?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.63,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.63
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.336
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.228
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.193
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.184
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q02",
+        "question": "How long can Project Titan operate autonomously without human intervention?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.623,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.623
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.277
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.268
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.25
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.223
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q03",
+        "question": "What triggers the emergency ballast release on Project Titan and how fast does it surface?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.471,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.471
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.44
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.414
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.159
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.138
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 0.333,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q04",
+        "question": "What frequency and bandwidth do underwater nodes use to communicate?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.611,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.611
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.414
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.244
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.1
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.087
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q05",
+        "question": "Where and when is Project Titan scheduled to deploy?",
+        "answerable": true,
+        "expected_source": "titan_overview.md",
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.556,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.556
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.307
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.185
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.177
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.127
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q06",
+        "question": "What is the home office stipend amount and submission deadline for new hires?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.479,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.479
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.358
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.249
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.242
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.238
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q07",
+        "question": "How quickly must a lost or stolen laptop be reported to IT Security?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.368,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.368
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.247
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.212
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.116
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.107
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q08",
+        "question": "What are the core collaboration hours under the remote work policy?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.586,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.586
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.338
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.322
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.203
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.195
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q09",
+        "question": "When do employees need manager approval for the annual learning budget?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.548,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.548
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.489
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.301
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.279
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.163
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q10",
+        "question": "What is the daily meal reimbursement cap during business travel?",
+        "answerable": true,
+        "expected_source": "remote_work_policy.md",
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.523,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.523
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.35
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.313
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.271
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.253
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q11",
+        "question": "What is the Atlas API rate limit for standard vs enterprise merchant accounts?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.739,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.739
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.536
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.29
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.23
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.224
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q12",
+        "question": "How long are Idempotency-Key values stored in the Atlas API?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.639,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.639
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.367
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.173
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.104
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.102
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q13",
+        "question": "How are Atlas webhooks signed and how many times are failed deliveries retried?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.639,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.639
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.555
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.229
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.216
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.209
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q14",
+        "question": "What are the domestic processing fees and settlement schedule for Atlas card payments?",
+        "answerable": true,
+        "expected_source": "atlas_api_spec.md",
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.679,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.679
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.552
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.416
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.287
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.276
+          }
+        ],
+        "doc_hit": true,
+        "full_passage_hit": true,
+        "reciprocal_rank": 1.0,
+        "fact_recall": 1.0
+      },
+      {
+        "id": "q15",
+        "question": "What is the total budget allocated to Project Titan in USD?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.523,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.523
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.361
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.229
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.199
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.183
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "question": "How many days of paid parental leave does Northstar offer?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "remote_work_policy.md",
+        "top1_score": 0.67,
+        "sources": [
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.67
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.329
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.264
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.207
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.166
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "question": "Does the Atlas API support GraphQL subscriptions?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "atlas_api_spec.md",
+        "top1_score": 0.549,
+        "sources": [
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.549
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.364
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.087
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.076
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.039
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "question": "What is the recommended tire pressure for a road bike?",
+        "answerable": false,
+        "expected_source": null,
+        "top1_source": "titan_overview.md",
+        "top1_score": 0.17,
+        "sources": [
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.17
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.165
+          },
+          {
+            "source": "titan_overview.md",
+            "page": "1",
+            "score": 0.158
+          },
+          {
+            "source": "remote_work_policy.md",
+            "page": "1",
+            "score": 0.094
+          },
+          {
+            "source": "atlas_api_spec.md",
+            "page": "1",
+            "score": 0.093
+          }
+        ]
+      }
+    ]
+  }
+}

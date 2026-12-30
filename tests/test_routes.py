@@ -83,3 +83,176 @@ def test_chat_stream_no_documents(app_client):
     assert "data: " in data
     assert '"type": "done"' in data
 
+
+# ---------------------------------------------------------------------------
+# Failure-focused route tests
+# ---------------------------------------------------------------------------
+
+def test_upload_no_file_part(app_client):
+    response = app_client.post("/api/upload", data={}, content_type="multipart/form-data")
+    assert response.status_code == 400
+    result = response.get_json()
+    assert result["success"] is False
+    assert "No file part" in result["error"]
+
+
+def test_upload_empty_filename(app_client):
+    data = {"file": (io.BytesIO(b"hello"), "")}
+    response = app_client.post("/api/upload", data=data, content_type="multipart/form-data")
+    assert response.status_code == 400
+    result = response.get_json()
+    assert result["success"] is False
+    assert "No file selected" in result["error"]
+
+
+@pytest.mark.parametrize("filename", ["malware.exe", "image.png", "archive.zip"])
+def test_upload_unsupported_file_extension(app_client, filename):
+    data = {"file": (io.BytesIO(b"dummy content"), filename)}
+    response = app_client.post("/api/upload", data=data, content_type="multipart/form-data")
+    assert response.status_code == 400
+    result = response.get_json()
+    assert result["success"] is False
+    assert "File type not supported" in result["error"]
+
+
+@pytest.mark.parametrize("content", [b"", b"   \n\t  "])
+def test_upload_empty_document(app_client, content):
+    data = {"file": (io.BytesIO(content), "empty.txt")}
+    response = app_client.post("/api/upload", data=data, content_type="multipart/form-data")
+    assert response.status_code == 400
+    result = response.get_json()
+    assert result["success"] is False
+    assert "empty" in result["error"].lower()
+
+
+def test_chat_whitespace_only_question(app_client):
+    response = app_client.post("/api/chat", json={"question": "   \n  "})
+    assert response.status_code == 400
+    assert response.get_json()["success"] is False
+
+
+def test_chat_stream_whitespace_only_question(app_client):
+    response = app_client.post("/api/chat/stream", json={"question": "   \t  "})
+    assert response.status_code == 400
+    assert response.get_json()["success"] is False
+
+
+def test_chat_no_documents(app_client):
+    response = app_client.post("/api/chat", json={"question": "What is the payload capacity?"})
+    assert response.status_code == 200
+    result = response.get_json()
+    assert result["success"] is True
+    assert result["sources"] == []
+    assert "No documents have been uploaded yet" in result["answer"]
+
+
+def test_delete_nonexistent_document(app_client):
+    response = app_client.delete("/api/documents/does_not_exist.pdf")
+    assert response.status_code == 200
+    result = response.get_json()
+    assert result["success"] is True
+    assert "0 chunks deleted" in result["message"]
+
+
+def test_chat_no_relevant_context(monkeypatch):
+    chroma_dir = tempfile.mkdtemp()
+    upload_dir = tempfile.mkdtemp()
+    try:
+        class LocalConfig(Config):
+            TESTING = True
+            CHROMA_PERSIST_DIR = chroma_dir
+            UPLOAD_FOLDER = upload_dir
+            GEMINI_API_KEY = "test_key"
+
+        app = create_app(LocalConfig())
+        with app.test_client() as client:
+            client.post(
+                "/api/upload",
+                data={"file": (io.BytesIO(b"Mars has two moons named Phobos and Deimos."), "mars.txt")},
+                content_type="multipart/form-data",
+            )
+            monkeypatch.setattr(app.retriever, "retrieve", lambda q, top_k=None: [])
+
+            resp = client.post("/api/chat", json={"question": "What is the capital of France?"})
+            assert resp.status_code == 200
+            data = resp.get_json()
+            assert data["success"] is True
+            assert data["sources"] == []
+            assert "No relevant document excerpts" in data["answer"]
+
+            stream_resp = client.post("/api/chat/stream", json={"question": "What is the capital of France?"})
+            assert stream_resp.status_code == 200
+            body = b"".join(stream_resp.response).decode("utf-8")
+            stream_resp.close()
+            assert "No relevant document excerpts" in body
+            assert '"type": "done"' in body
+    finally:
+        shutil.rmtree(chroma_dir, ignore_errors=True)
+        shutil.rmtree(upload_dir, ignore_errors=True)
+
+
+def test_chat_retrieval_failure_returns_500(monkeypatch):
+    chroma_dir = tempfile.mkdtemp()
+    upload_dir = tempfile.mkdtemp()
+    try:
+        class LocalConfig(Config):
+            TESTING = True
+            CHROMA_PERSIST_DIR = chroma_dir
+            UPLOAD_FOLDER = upload_dir
+            GEMINI_API_KEY = "test_key"
+
+        app = create_app(LocalConfig())
+        with app.test_client() as client:
+            client.post(
+                "/api/upload",
+                data={"file": (io.BytesIO(b"Sample content for retrieval failure test."), "sample.txt")},
+                content_type="multipart/form-data",
+            )
+
+            def fail_retrieve(q, top_k=None):
+                raise RuntimeError("vector db unavailable")
+
+            monkeypatch.setattr(app.retriever, "retrieve", fail_retrieve)
+
+            resp = client.post("/api/chat", json={"question": "Tell me about sample"})
+            assert resp.status_code == 500
+            assert resp.get_json()["success"] is False
+
+            stream_resp = client.post("/api/chat/stream", json={"question": "Tell me about sample"})
+            assert stream_resp.status_code == 500
+            assert "Document retrieval failed" in stream_resp.get_json()["error"]
+    finally:
+        shutil.rmtree(chroma_dir, ignore_errors=True)
+        shutil.rmtree(upload_dir, ignore_errors=True)
+
+
+def test_chat_with_missing_api_key(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEYS", raising=False)
+
+    chroma_dir = tempfile.mkdtemp()
+    upload_dir = tempfile.mkdtemp()
+    try:
+        class NoKeyConfig(Config):
+            TESTING = True
+            CHROMA_PERSIST_DIR = chroma_dir
+            UPLOAD_FOLDER = upload_dir
+            GEMINI_API_KEY = ""
+            GEMINI_API_KEYS = []
+
+        app = create_app(NoKeyConfig())
+        with app.test_client() as client:
+            client.post(
+                "/api/upload",
+                data={"file": (io.BytesIO(b"DocChat uses local embeddings with ChromaDB."), "info.txt")},
+                content_type="multipart/form-data",
+            )
+            resp = client.post("/api/chat", json={"question": "What does DocChat use?"})
+            assert resp.status_code == 200
+            data = resp.get_json()
+            assert data["success"] is True
+            assert "Gemini API Key missing" in data["answer"]
+    finally:
+        shutil.rmtree(chroma_dir, ignore_errors=True)
+        shutil.rmtree(upload_dir, ignore_errors=True)
+

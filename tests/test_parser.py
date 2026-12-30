@@ -51,3 +51,17 @@ def test_unsupported_file_extension():
             parse_document(filepath)
     finally:
         Path(filepath).unlink(missing_ok=True)
+
+
+@pytest.mark.parametrize("content", ["", "   \n\t  "])
+def test_parse_empty_text_file(content):
+    with tempfile.NamedTemporaryFile(suffix=".txt", mode="w+", encoding="utf-8", delete=False) as f:
+        f.write(content)
+        f.flush()
+        filepath = f.name
+
+    try:
+        with pytest.raises(ValueError, match="empty"):
+            parse_document(filepath)
+    finally:
+        Path(filepath).unlink(missing_ok=True)

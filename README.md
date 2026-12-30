@@ -110,6 +110,16 @@ sample_docs/    Example document for trying the app
 run.py          Local application entry point
 ```
 
+## Evaluation & Design Decisions
+
+DocChat includes a reproducible RAG evaluation harness in [eval/run_eval.py](eval/run_eval.py) backed by a labeled 18-question dataset across 3 documents (`eval/dataset.jsonl`, including 4 unanswerable queries).
+
+```bash
+python eval/run_eval.py --compare
+```
+
+On `all-MiniLM-L6-v2`, **`chunk=500 / overlap=50`** hit **100.0% Fact Recall@k** and **100.0% Single-Chunk Hit@k** with the widest separation margin (**0.141**) between answerable (`0.607`) and unanswerable (`0.466`) top-1 scores — outperforming both `chunk=250` (fragmented: `64.3%` Single-Chunk Hit@k) and `chunk=1000` (diluted margin: `0.100`). See [eval/EVALUATION.md](eval/EVALUATION.md) for the full comparison table and trade-off analysis.
+
 ## Try it
 
 Upload `sample_docs/titan_overview.md`, then ask a question such as “What is the payload capacity?” Check the source excerpt and metadata beneath the answer. Follow up with a question that depends on the previous turn, then ask about a detail that is absent from the document to see how the app handles missing context.

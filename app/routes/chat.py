@@ -59,30 +59,29 @@ def chat_stream():
     app = current_app._get_current_object()
 
     def event_stream():
-        with app.app_context():
-            # 1. Yield sources citations immediately
-            yield f"data: {json.dumps({'type': 'sources', 'sources': formatted_sources})}\n\n"
+        # 1. Yield sources citations immediately
+        yield f"data: {json.dumps({'type': 'sources', 'sources': formatted_sources})}\n\n"
 
-            accumulated_tokens = []
-            try:
-                # 2. Stream tokens from Gemini
-                for token in app.llm.generate_answer_stream(
-                    question=question,
-                    context_chunks=chunks,
-                    chat_history=chat_session.get_history(),
-                ):
-                    accumulated_tokens.append(token)
-                    yield f"data: {json.dumps({'type': 'token', 'token': token})}\n\n"
+        accumulated_tokens = []
+        try:
+            # 2. Stream tokens from Gemini
+            for token in app.llm.generate_answer_stream(
+                question=question,
+                context_chunks=chunks,
+                chat_history=chat_session.get_history(),
+            ):
+                accumulated_tokens.append(token)
+                yield f"data: {json.dumps({'type': 'token', 'token': token})}\n\n"
 
-                # 3. Store full turn in conversation memory
-                full_answer = "".join(accumulated_tokens)
-                chat_session.add_turn(question, full_answer, chunks)
+            # 3. Store full turn in conversation memory
+            full_answer = "".join(accumulated_tokens)
+            chat_session.add_turn(question, full_answer, chunks)
 
-                # 4. Notify frontend of stream completion
-                yield f"data: {json.dumps({'type': 'done'})}\n\n"
+            # 4. Notify frontend of stream completion
+            yield f"data: {json.dumps({'type': 'done'})}\n\n"
 
-            except Exception as e:
-                yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
+        except Exception as e:
+            yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
 
     response = Response(stream_with_context(event_stream()), mimetype="text/event-stream")
     response.headers["Cache-Control"] = "no-cache"

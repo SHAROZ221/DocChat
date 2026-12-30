@@ -73,6 +73,14 @@ def upload_file():
             "documents_detailed": current_app.vectorstore.get_sources_details(),
         })
 
+    except ValueError as e:
+        if os.path.exists(filepath):
+            try:
+                os.remove(filepath)
+            except OSError:
+                pass
+        return jsonify({"success": False, "error": str(e)}), 400
+
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
 
