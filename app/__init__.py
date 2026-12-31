@@ -31,10 +31,14 @@ def create_app(config_class=Config):
         top_k=app.config["TOP_K"]
     )
     app.llm = GeminiClient(
-        api_key=app.config.get("GEMINI_API_KEY"),
-        api_keys=app.config.get("GEMINI_API_KEYS"),
-        model_name=app.config.get("GEMINI_MODEL", "gemini-3.8-flash"),
-        fallback_models=app.config.get("GEMINI_FALLBACK_MODELS"),
+        providers=app.config.get("LLM_PROVIDERS"),
+        groq_api_key=app.config.get("GROQ_API_KEY"),
+        groq_model=app.config.get("GROQ_MODEL"),
+        openrouter_api_key=app.config.get("OPENROUTER_API_KEY"),
+        openrouter_models=app.config.get("OPENROUTER_MODELS"),
+        gemini_api_key=(app.config.get("GEMINI_API_KEYS") or [app.config.get("GEMINI_API_KEY", "")])[0],
+        model_name=app.config.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        timeout=app.config.get("LLM_TIMEOUT", 20),
     )
     app.session_manager = SessionManager()
 

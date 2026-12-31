@@ -14,6 +14,6 @@ def index():
         "index.html",
         documents=details,
         total_chunks=total_chunks,
-        model_name=current_app.config.get("GEMINI_MODEL", "gemini-3.6-flash"),
+        model_name=current_app.config.get("GROQ_MODEL", "qwen/qwen3.8-27b"),
         embedding_model=current_app.config.get("EMBEDDING_MODEL", "all-MiniLM-L6-v2")
     )

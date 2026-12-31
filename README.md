@@ -1,6 +1,6 @@
 # DocChat
 
-**Ask questions about your documents and inspect the passages behind each answer.** DocChat is a Flask application that indexes uploaded files locally, retrieves relevant text with semantic search, and uses Google Gemini to generate answers with source references.
+**Ask questions about your documents and inspect the passages behind each answer.** DocChat is a Flask application that indexes uploaded files locally, retrieves relevant text with semantic search, and uses an ordered LLM provider chain to generate answers with source references.
 
 ## Why this project
 
@@ -12,7 +12,7 @@ DocChat demonstrates a complete retrieval-augmented generation (RAG) workflow: d
 - Extract text while retaining page, slide, or worksheet metadata where available.
 - Split content into overlapping chunks and create embeddings locally with Sentence Transformers.
 - Store and search embeddings in a persistent ChromaDB collection using cosine distance.
-- Ask questions through a Gemini model; view retrieved source excerpts and relevance scores.
+- Ask questions through Groq first, OpenRouter next, and optional Gemini last; view retrieved source excerpts, relevance scores, and the provider/model used.
 - Manage indexed documents, clear the conversation, and use the responsive light/dark interface.
 
 ## Architecture
@@ -20,17 +20,17 @@ DocChat demonstrates a complete retrieval-augmented generation (RAG) workflow: d
 ```text
 Upload → Parse → Chunk with metadata → Local embeddings → ChromaDB
                                                         ↓
-Question → Embed → Retrieve top-k chunks → Gemini → Answer + source excerpts
+Question → Embed → Retrieve top-k chunks → Groq / OpenRouter / Gemini → Answer + source excerpts
 ```
 
-The application sends the question and retrieved context to the configured Gemini API. Document parsing, embedding, and vector storage run in the app. Answers can still be incomplete or incorrect, so use the displayed source excerpts to verify them.
+The application sends the question and retrieved context to the configured answer provider. Providers run in `LLM_PROVIDERS` order, and providers without keys are skipped. Each request has a bounded timeout; API errors, timeouts, and empty replies move to the next configured provider/model. Streaming only changes provider before any answer text has been sent. Document parsing, embedding, and vector storage run in the app. Answers can still be incomplete or incorrect, so use the displayed source excerpts to verify them.
 
 ## Run locally
 
 ### Requirements
 
 - Python 3.10 or newer
-- A Gemini API key for answer generation ([Google AI Studio](https://aistudio.google.com/apikey))
+- A Groq API key, an OpenRouter API key, or (optionally) a Gemini API key
 
 ### Setup
 
@@ -56,7 +56,7 @@ Install dependencies and configure the key:
 python -m pip install -r requirements.txt
 ```
 
-Copy `.env.example` to `.env`, then set `GEMINI_API_KEY` in `.env`. On PowerShell:
+Copy `.env.example` to `.env`, then set the API keys for providers you want to enable. On PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
@@ -74,9 +74,14 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The first document upload m
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `GEMINI_API_KEY` | empty | API key used for Gemini answer generation |
-| `GEMINI_MODEL` | `gemini-3.8-flash` | Primary Gemini model name |
-| `GEMINI_FALLBACK_MODELS` | `gemini-3.7-flash,gemini-3.6-flash,gemini-2.5-flash` | Comma-separated fallback models |
+| `LLM_PROVIDERS` | `groq,openrouter,gemini` | Ordered providers; entries with no API key are skipped |
+| `GROQ_API_KEY` | empty | Groq API key |
+| `GROQ_MODEL` | `qwen/qwen3.8-27b` | Groq model ID |
+| `OPENROUTER_API_KEY` | empty | OpenRouter API key |
+| `OPENROUTER_MODELS` | `z-ai/glm-5.3:free,openrouter/free` | Models tried in order on OpenRouter |
+| `GEMINI_API_KEY` | empty | Optional Gemini API key |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Optional Gemini model ID |
+| `LLM_TIMEOUT` | `20` | Per-request timeout in seconds |
 | `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Sentence Transformers model used for local embeddings |
 | `CHROMA_PERSIST_DIR` | `chroma_db` | Persistent vector database directory |
 | `UPLOAD_FOLDER` | `app/uploads` | Uploaded file storage directory |
@@ -84,7 +89,7 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The first document upload m
 | `CHUNK_OVERLAP` | `50` | Chunk overlap in characters |
 | `TOP_K` | `5` | Number of chunks retrieved per question |
 
-`GEMINI_API_KEYS` is also supported as a comma-separated list of keys. Keep credentials in `.env`; do not commit that file.
+Keep credentials in `.env`; do not commit that file. `.env.example` contains empty key values for setup.
 
 ## API overview
 
@@ -102,7 +107,7 @@ Open [http://127.0.0.1:5000](http://127.0.0.1:5000). The first document upload m
 ```text
 app/
   routes/       Flask endpoints for the UI, uploads, and chat
-  services/     Parsing, chunking, embeddings, retrieval, storage, and Gemini client
+  services/     Parsing, chunking, embeddings, retrieval, storage, and LLM provider client
   static/       CSS and browser-side JavaScript
   templates/    Jinja templates
 tests/          Unit and route tests

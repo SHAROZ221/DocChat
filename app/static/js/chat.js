@@ -469,10 +469,15 @@ async function submitQuestion(event) {
                         } else if (payload.type === "token") {
                             updateStreamingAssistantMessage(streamContext, payload.token);
                         } else if (payload.type === "done") {
+                            setAnswerProvider(streamContext, payload.provider, payload.model);
                             finalizeStreamingAssistantMessage(streamContext, sources);
                         } else if (payload.type === "error") {
                             showToast(payload.error, "error");
-                            updateStreamingAssistantMessage(streamContext, `\n\n⚠️ **Error:** ${payload.error}`);
+                            const error = document.createElement("p");
+                            error.className = "text-rose-600 dark:text-rose-400 text-sm mt-2";
+                            error.textContent = `Answer generation failed: ${payload.error}`;
+                            streamContext.contentEl.appendChild(error);
+                            streamContext.isError = true;
                         }
                     } catch (e) {
                         console.error("Error parsing SSE data:", e, jsonStr);
@@ -525,6 +530,7 @@ function createStreamingAssistantMessage() {
                             <span>Synthesizing response...</span>
                         </div>
                     </div>
+                    <div class="provider-label mt-2 text-[10px] text-studio-muted dark:text-studio-darkMuted"></div>
                     <div class="sources-container"></div>
                     <!-- Bottom Action Bar -->
                     <div class="action-bar hidden mt-3 pt-2 flex items-center justify-end space-x-2 text-[11px] text-studio-muted dark:text-studio-darkMuted border-t border-studio-border dark:border-studio-darkBorder">
@@ -547,11 +553,17 @@ function createStreamingAssistantMessage() {
         messageId: messageId,
         contentEl: div.querySelector(`#${messageId}`),
         sourcesContainer: div.querySelector(".sources-container"),
+        providerLabel: div.querySelector(".provider-label"),
         actionBar: div.querySelector(".action-bar"),
         accumulatedText: "",
         hasStarted: false,
         isFinalized: false,
     };
+}
+
+function setAnswerProvider(ctx, provider, model) {
+    if (!ctx || !ctx.providerLabel || !provider || !model) return;
+    ctx.providerLabel.textContent = `Answered by ${provider} / ${model}`;
 }
 
 function updateStreamingAssistantMessage(ctx, token) {
@@ -570,9 +582,14 @@ function finalizeStreamingAssistantMessage(ctx, sources = []) {
     if (!ctx || ctx.isFinalized) return;
     ctx.isFinalized = true;
 
-    if (ctx.accumulatedText) {
+    if (ctx.accumulatedText && !ctx.isError) {
         const rawHtml = marked.parse(ctx.accumulatedText);
         ctx.contentEl.innerHTML = DOMPurify.sanitize(rawHtml);
+    } else if (ctx.accumulatedText && ctx.isError) {
+        const rawHtml = marked.parse(ctx.accumulatedText);
+        const error = ctx.contentEl.querySelector("p.text-rose-600");
+        ctx.contentEl.innerHTML = DOMPurify.sanitize(rawHtml);
+        if (error) ctx.contentEl.appendChild(error);
     }
 
     if (sources && sources.length > 0 && ctx.sourcesContainer && !ctx.sourcesContainer.innerHTML.trim()) {

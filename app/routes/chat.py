@@ -64,7 +64,7 @@ def chat_stream():
 
         accumulated_tokens = []
         try:
-            # 2. Stream tokens from Gemini
+            # 2. Stream tokens through the configured provider chain
             for token in app.llm.generate_answer_stream(
                 question=question,
                 context_chunks=chunks,
@@ -73,13 +73,17 @@ def chat_stream():
                 accumulated_tokens.append(token)
                 yield f"data: {json.dumps({'type': 'token', 'token': token})}\n\n"
 
-            # 3. Store full turn in conversation memory (skip LLM error strings)
+            if app.llm.last_error:
+                yield f"data: {json.dumps({'type': 'error', 'error': app.llm.last_error})}\n\n"
+                return
+
+            # 3. Store successful answer in conversation memory
             full_answer = "".join(accumulated_tokens)
-            if not full_answer.startswith("Error communicating with Gemini API:"):
+            if full_answer:
                 chat_session.add_turn(question, full_answer, chunks)
 
-            # 4. Notify frontend of stream completion
-            yield f"data: {json.dumps({'type': 'done'})}\n\n"
+            # 4. Notify frontend of stream completion and answer attribution
+            yield f"data: {json.dumps({'type': 'done', 'provider': app.llm.last_provider, 'model': app.llm.last_model})}\n\n"
 
         except Exception as e:
             yield f"data: {json.dumps({'type': 'error', 'error': str(e)})}\n\n"
@@ -115,16 +119,17 @@ def chat():
         # 1. Retrieve top-k relevant chunks
         chunks = current_app.retriever.retrieve(question)
 
-        # 2. Generate answer with Gemini
+        # 2. Generate answer with provider failover
         answer = current_app.llm.generate_answer(
             question=question,
             context_chunks=chunks,
             chat_history=chat_session.get_history(),
         )
 
-        # 3. Store in conversation memory (skip LLM error strings)
-        if not answer.startswith("Error communicating with Gemini API:"):
-            chat_session.add_turn(question, answer, chunks)
+        if current_app.llm.last_error:
+            return jsonify({"success": False, "error": current_app.llm.last_error}), 502
+
+        chat_session.add_turn(question, answer, chunks)
 
         # Format sources for frontend display
         formatted_sources = []
@@ -141,6 +146,8 @@ def chat():
         return jsonify({
             "success": True,
             "answer": answer,
+            "provider": current_app.llm.last_provider,
+            "model": current_app.llm.last_model,
             "sources": formatted_sources,
         })
 

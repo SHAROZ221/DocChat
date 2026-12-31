@@ -13,6 +13,9 @@ class TestConfig(Config):
     CHROMA_PERSIST_DIR = tempfile.mkdtemp()
     UPLOAD_FOLDER = tempfile.mkdtemp()
     GEMINI_API_KEY = "test_key_for_unit_tests"
+    LLM_PROVIDERS = []
+    GROQ_API_KEY = ""
+    OPENROUTER_API_KEY = ""
 
 
 @pytest.fixture(scope="module")
@@ -286,6 +289,9 @@ def test_chat_with_missing_api_key(monkeypatch):
             UPLOAD_FOLDER = upload_dir
             GEMINI_API_KEY = ""
             GEMINI_API_KEYS = []
+            LLM_PROVIDERS = ["groq", "openrouter", "gemini"]
+            GROQ_API_KEY = ""
+            OPENROUTER_API_KEY = ""
 
         app = create_app(NoKeyConfig())
         with app.test_client() as client:
@@ -295,10 +301,10 @@ def test_chat_with_missing_api_key(monkeypatch):
                 content_type="multipart/form-data",
             )
             resp = client.post("/api/chat", json={"question": "What does DocChat use?"})
-            assert resp.status_code == 200
+            assert resp.status_code == 502
             data = resp.get_json()
-            assert data["success"] is True
-            assert "Gemini API Key missing" in data["answer"]
+            assert data["success"] is False
+            assert "No configured LLM provider" in data["error"]
             history = client.get("/api/chat/history").get_json()["history"]
             assert history == []
     finally:
